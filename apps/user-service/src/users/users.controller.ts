@@ -35,7 +35,9 @@ export class UsersController {
   }
 
   @MessagePattern(MSG.USERS_DELETE)
-  delete(@Payload() id: string) {
-    return this.usersService.delete(id);
+  async delete(@Payload() id: string) {
+    // firstValueFrom requires an emitted value; return null so TCP sends an explicit response
+    await this.usersService.delete(id);
+    return null;
   }
 }
