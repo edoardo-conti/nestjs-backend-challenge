@@ -3,7 +3,7 @@ import { RpcException } from '@nestjs/microservices';
 import { Response } from 'express';
 
 /**
- * Catches all exceptions thrown in the gateway — including HttpException,
+ * Catches all exceptions thrown in the gateway, including HttpException,
  * RpcException, and plain objects emitted by the TCP transport when a
  * downstream microservice returns an error response.
  */

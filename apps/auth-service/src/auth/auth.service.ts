@@ -9,7 +9,7 @@ interface RegisterPayload { email: string; name: string; password: string }
 interface LoginPayload { email: string; password: string }
 
 /**
- * Stateless authentication service — owns all JWT and password hashing logic.
+ * Stateless authentication service, owns all JWT and password hashing logic.
  *
  * auth-service never stores data. It delegates user persistence to user-service
  * via TCP, acting as an orchestrator for the register and login flows.
@@ -24,7 +24,7 @@ export class AuthService {
   ) {}
 
   async register(payload: RegisterPayload) {
-    // Hash before forwarding — user-service stores only the hash, never the plaintext password
+    // Hash before forwarding, user-service stores only the hash, never the plaintext password
     const passwordHash = await bcrypt.hash(payload.password, 12);
     return firstValueFrom(
       this.userClient.send(MSG.USERS_CREATE, {

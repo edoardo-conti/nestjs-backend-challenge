@@ -6,7 +6,7 @@ import { PublicUser, User } from '../domain/user.entity';
  * Application-layer service that owns user business rules.
  *
  * It operates exclusively on domain interfaces (UserRepository, User, PublicUser)
- * and has no knowledge of Mongoose, TCP, or HTTP — those concerns belong to the
+ * and has no knowledge of Mongoose, TCP, or HTTP; those concerns belong to the
  * infrastructure and presentation layers respectively.
  */
 @Injectable()
@@ -24,7 +24,7 @@ export class UsersService {
 
   /**
    * Returns the full User including passwordHash.
-   * Only used by auth-service to verify credentials — never exposed in HTTP responses.
+   * Only used by auth-service to verify credentials, never exposed in HTTP responses.
    */
   async findByEmail(email: string): Promise<User> {
     const user = await this.users.findByEmail(email);
