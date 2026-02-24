@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
+import { MicroserviceExceptionFilter } from './filters/exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
@@ -10,6 +11,7 @@ async function bootstrap() {
       port: parseInt(process.env.TCP_PORT ?? '4002'),
     },
   });
+  app.useGlobalFilters(new MicroserviceExceptionFilter());
   await app.listen();
 }
 bootstrap();
